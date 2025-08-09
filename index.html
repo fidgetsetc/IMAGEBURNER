@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IIMAGE BURNERRRRRR</title>
+<style>
+  body, html {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #container {
+    position: relative;
+    display: inline-block;
+  }
+  #mainImage {
+    max-width: 90vw;
+    max-height: 80vh;
+    display: block;
+  }
+  #overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* so clicks pass through overlay */
+    opacity: 0.6; /* tweak transparency */
+  }
+  #fileInput {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<input type="file" id="fileInput" accept="image/*" />
+
+<div id="container" style="display:none;">
+  <img id="mainImage" src="" alt="Uploaded Image" />
+  <img id="overlay" src="https://d2w9rnfcy7mm78.cloudfront.net/9987911/original_026fc0b61e323aff95685b0331d518da.gif?1608653922" alt="Overlay" />
+</div>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const container = document.getElementById('container');
+  const mainImage = document.getElementById('mainImage');
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      mainImage.src = event.target.result;
+      container.style.display = 'inline-block';
+    }
+    reader.readAsDataURL(file);
+  });
+</script>
+
+</body>
+</html>
